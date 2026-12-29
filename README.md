@@ -4,6 +4,8 @@ Final project, **Foundations of Data Science** (Elad Aigner-Horev), practical pr
 
 **Team:** Nitzan Wainshtein (209086263), Aviv Oz (207543927)
 
+**Grade split:** 100% practical project (this repository), 0% mathematical assignment.
+
 A Streamlit dashboard that replays historical hourly forecasts of total Capital Bikeshare rentals, compares five statistical methods (seasonal baseline, Ridge, Lasso, Poisson regression, Bayesian linear regression) and investigates their errors and uncertainty.
 
 ## Deliverables
@@ -46,7 +48,7 @@ python -m pytest checks                                # ~15 s: 32 checks
 streamlit run app.py                                   # opens http://localhost:8501
 ```
 
-The repository already contains the saved models and results, so `streamlit run app.py` works straight after installing dependencies. `train_evaluate.py` is deterministic: rerunning it reproduces the same files (except the creation time in `config.json` and training-time measurements). It reads `data/hour.csv` (or `--data PATH`) and writes, in order:
+The repository already contains the saved models and results, so `streamlit run app.py` works straight after installing dependencies. `train_evaluate.py` is deterministic: rerunning it on the same machine reproduces the same files (except the creation time in `config.json` and training-time measurements). On a different machine, the Poisson model, which is fitted iteratively, can differ in the fourth or fifth decimal place (at most 0.0034 rentals per hour; see `CHECKS.md`); the other four models are identical, and no selected setting, the default model or any number printed in the report changes. It reads `data/hour.csv` (or `--data PATH`) and writes, in order:
 
 1. `outputs/data_audit.csv`, `outputs/missing_hours.csv`: timestamp audit.
 2. `models/preprocessor_full.json`, `models/preprocessor_calendar.json`: training-only medians, one-hot categories, scaling, feature order.

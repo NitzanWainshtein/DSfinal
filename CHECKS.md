@@ -52,3 +52,9 @@ Run from a clean `git clone` of commit `dbabc9c` in a new virtual environment (L
 | Figures | `python make_figures.py` | All six figures regenerated without error |
 
 The app was also installed and run on Windows (Python 3.13.2) from the README instructions, and the Regularisation dropdown was exercised there in the browser (see `ai_log.md`, C3).
+
+## Second fresh-checkout reproduction on a different machine (2026-12-29)
+
+Same procedure from a clean clone of commit `7d26e49` (Linux, Python 3.13.18, Intel Xeon, scipy-openblas 0.3.34). `train_evaluate.py`, `coverage_bootstrap.py` and `make_figures.py` ran without error; `python -m pytest checks`: 32 passed; the app was started with `streamlit run app.py` and every screen, Forecast and Reveal were clicked through in a headless browser with no exception or JavaScript error.
+
+Six of the nine saved result files were identical. The other three (`predictions.csv`, `metrics.csv`, `validation_results.csv`) differed only through the Poisson model, which scikit-learn fits iteratively and whose last digits depend on the CPU's linear-algebra routines: Poisson forecasts moved by at most 0.0034 rentals, Poisson test MAE by 0.00003 and validation MAE by at most 0.00016, and 7 of 7,264 Poisson interval endpoints shifted by one count. Baseline, Ridge, Lasso and Bayesian forecasts were identical (3 Bayesian interval endpoints differed by 1e-6, the CSV rounding). Every selected setting and the default model were unchanged, and every number printed in `report.pdf` is the same at its printed precision.
