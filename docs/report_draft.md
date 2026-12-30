@@ -2,7 +2,7 @@
 title: "Bike-Rental Forecast Dashboard"
 subtitle: "Foundations of Data Science - Final Project, Option B (Classical Data Analysis)"
 author: "Nitzan Wainshtein (209086263), Aviv Oz (207543927)"
-date: "TODO: submission date"
+date: "30 December 2026"
 papersize: a4
 geometry: margin=2.2cm
 header-includes:
@@ -15,8 +15,6 @@ header-includes:
   - \sloppy
   - \AddToHook{cmd/subsection/before}{\needspace{13\baselineskip}}
 ---
-
-> **DRAFT.** Numbers are taken from the saved results in `outputs/` and `config.json`. The team must review, rewrite in its own words where needed, and fill the TODO items before submission.
 
 # 1. Application and design
 
