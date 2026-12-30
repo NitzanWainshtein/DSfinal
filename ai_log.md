@@ -115,6 +115,17 @@ The team (Nitzan Wainshtein, Aviv Oz) developed the project with Claude (claude.
 * **Reference:** `docs/report_draft.md` sections 2.4 and 3.3, `report.pdf`.
 * **Verification:** rank, the seven dependent columns, $\mathrm{RSS}/(n-p)$ for $p = 53$ and $60$, and validation coverage under each variance were recomputed from `data/hour.csv` with the project code; the PDF was rebuilt and pages 8, 9 and 12 were inspected.
 
+## C6 - Checking: final requirement-by-requirement audit before submission (gaps corrected)
+
+*30 Dec 2026.*
+
+* **Task:** a last check that every requirement of the brief is met and documented.
+* **Prompt (summary):** "go over the assignment one last time and check that everything is up to date, correct and meets the requirements."
+* **Response excerpt:** Claude listed the brief's requirements page by page and compared each with the code, saved files, checks, README, report and recording. Three gaps were found: the brief's app checks (page 23) include inspecting a largest error, a CSV download and an invalid selection, but these were only verified by hand; the posterior covariance was symmetrised in code but its symmetry was not asserted; and the report said the tie rule "was not needed" without stating it.
+* **Decision:** accepted. Added `test_largest_error_inspection_matches_saved_results`, `test_downloads_contain_displayed_results` (reads the CSV behind each Compare models download) and `test_invalid_date_range_shows_message_not_forecast` to `checks/test_app.py`, and a symmetry assertion to the Bayesian check; section 2.4 now states the tie rule. Models and results unchanged.
+* **Reference:** `checks/test_app.py`, `checks/test_metrics.py`, `CHECKS.md`, `docs/report_draft.md` sections 1.3, 2.4 and 4.3, `report.pdf`.
+* **Verification:** `python -m pytest checks`: 35 passed; the PDF was rebuilt and the changed pages inspected.
+
 ---
 
 *Template for further records:*

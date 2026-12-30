@@ -1,6 +1,6 @@
 # Record of executed checks
 
-Command: `python -m pytest checks -v` (Python 3.13.18, 2026-11-08). Result: **32 passed in 13.21s**.
+Command: `python -m pytest checks -v` (Python 3.13.18, 2026-12-30). Result: **35 passed in 14.11s**. (The three app checks for error inspection, downloads and invalid input were added on 2026-12-30; the earlier runs below had 32 checks.)
 
 | Check | What it establishes | Outcome |
 |---|---|---|
@@ -10,6 +10,9 @@ Command: `python -m pytest checks -v` (Python 3.13.18, 2026-11-08). Result: **32
 | `test_app.py::test_screens_render_without_errors[Inspect model behaviour]` | Each of the four screens renders without exceptions | PASSED |
 | `test_app.py::test_forecast_reveal_and_agreement` | Forecast hidden outcome until Reveal; app forecast equals saved prediction; error correct | PASSED |
 | `test_app.py::test_switching_model_clears_forecast_and_baseline_has_no_intervals` | Changing model clears forecast/reveal; baseline intervals 'unavailable' | PASSED |
+| `test_app.py::test_largest_error_inspection_matches_saved_results` | Inspect model behaviour opens the largest error first, with forecast and signed error equal to `outputs/largest_errors.csv` | PASSED |
+| `test_app.py::test_downloads_contain_displayed_results` | The Compare models CSV downloads contain the five score rows (MAE equal to `outputs/metrics.csv`) and the displayed forecast rows | PASSED |
+| `test_app.py::test_invalid_date_range_shows_message_not_forecast` | An incomplete date range shows "Select a start and end date." instead of results | PASSED |
 | `test_features.py::test_target_hour_outcome_and_weather_do_not_change_inputs` | Changing the target hour's count/weather leaves its inputs unchanged | PASSED |
 | `test_features.py::test_later_hours_do_not_change_inputs` | Changing later hours leaves the inputs unchanged | PASSED |
 | `test_features.py::test_earlier_eligible_count_changes_its_input` | An eligible earlier count does affect the matching input | PASSED |
@@ -32,7 +35,7 @@ Command: `python -m pytest checks -v` (Python 3.13.18, 2026-11-08). Result: **32
 | `test_metrics.py::test_poisson_quantiles_against_cdf` | Poisson quantiles satisfy the CDF definition | PASSED |
 | `test_metrics.py::test_poisson_log_score_matches_formula` | Poisson log score equals mu - y log mu + log y! | PASSED |
 | `test_metrics.py::test_bayesian_small_example` | Brief example: m=(1.6,1.2), S, mean 4, coef var 2, total 3, 80% [1.78, 6.22]; S symmetric | PASSED |
-| `test_metrics.py::test_bayesian_matches_independent_inverse_and_nonnegative_variance` | Linear solves match an explicit inverse; predictive variances non-negative | PASSED |
+| `test_metrics.py::test_bayesian_matches_independent_inverse_and_nonnegative_variance` | Linear solves match an explicit inverse; posterior covariance symmetric; predictive variances non-negative | PASSED |
 | `test_metrics.py::test_gaussian_interval_illustration` | Mean 100, sd 10: 80% [87.18, 112.82], 95% [80.40, 119.60] | PASSED |
 | `test_metrics.py::test_seasonal_baseline_toy_and_fallback` | Toy groups give 120 / 30; unseen pair uses overall mean; no intervals | PASSED |
 | `test_metrics.py::test_clipping_keeps_raw_mean` | Negative raw mean kept; point forecast clipped at 0 | PASSED |

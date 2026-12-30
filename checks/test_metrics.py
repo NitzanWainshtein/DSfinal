@@ -57,6 +57,7 @@ def test_bayesian_matches_independent_inverse_and_nonnegative_variance():
     Phi = b.design(X)
     S_ref = np.linalg.inv(0.5 * np.eye(5) + Phi.T @ Phi / 2.0)
     np.testing.assert_allclose(b.S, S_ref, atol=1e-10)
+    np.testing.assert_array_equal(b.S, b.S.T)              # posterior covariance symmetric
     np.testing.assert_allclose(b.m, S_ref @ Phi.T @ y / 2.0, atol=1e-10)
     _, _, coef = b.predict_phi(Phi)
     assert (coef >= 0).all()

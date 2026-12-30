@@ -44,7 +44,7 @@ python -m pip install -r requirements.txt
 python train_evaluate.py                               # ~10 s: regenerates config.json, models/, outputs/
 python make_figures.py                                 # regenerates docs/figures/ from the saved results (no refit)
 python coverage_bootstrap.py                           # day-block bootstrap intervals for test coverage (seed 0)
-python -m pytest checks                                # ~15 s: 32 checks
+python -m pytest checks                                # ~15 s: 35 checks
 streamlit run app.py                                   # opens http://localhost:8501
 ```
 

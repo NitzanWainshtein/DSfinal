@@ -57,7 +57,7 @@ Figures 1 to 4 show the four screens at desktop width.
 | `train_evaluate.py` | Fit on training, select on validation, freeze, replay validation/test, write all results | `fit_select(clean)`; `main()` |
 | `app.py` | The four screens; loads saved objects, never refits | - |
 | `ui.py` | Presentation only: design tokens, one colour per model, shared Plotly template, HTML components | `inject_css()`; `chart(fig)`; `interval_bar(model, d, actual)` |
-| `checks/` | 32 executable checks (pytest) | - |
+| `checks/` | 35 executable checks (pytest) | - |
 
 Input construction never receives the target outcome: `build_raw_features` reads only the target's calendar fields and rows at earlier timestamps; the recorded `cnt` is attached afterwards for scoring (`train_evaluate.py`) or on *Reveal* (`app.py`).
 
@@ -124,7 +124,7 @@ This $\sigma^2$ is a **plug-in estimate**, not a fully Bayesian treatment of the
 
 Ridge, Lasso and Bayesian validation MAE decrease monotonically as the penalty/prior precision decreases and flatten at the bottom of the grid (Ridge 50.2283 at 0.001 and 50.2284 at 0.01). With 11,539 training hours and 59 columns, little regularisation is needed for prediction.
 
-**Default.** Lowest validation MAE: Bayesian 50.22829, Ridge 50.22830 (practically identical; with a near-flat prior the posterior mean approximates the least-squares fit). The tie rule was not needed. The default was frozen in `config.json` before test scoring. The difference (0.00001 rentals per hour) has no practical meaning: Bayesian regression is the default because the stated rule picks it, not because it forecasts better than Ridge, and the dashboard says so next to the comparison table.
+**Default.** Lowest validation MAE: Bayesian 50.22829, Ridge 50.22830 (practically identical; with a near-flat prior the posterior mean approximates the least-squares fit). The deterministic tie rule, saved in `config.json`, was not needed: equal validation MAE goes to the earlier value in grid order within a method, and to the earlier method in the order baseline, Ridge, Lasso, Poisson, Bayesian across methods. The default was frozen in `config.json` before test scoring. The difference (0.00001 rentals per hour) has no practical meaning: Bayesian regression is the default because the stated rule picks it, not because it forecasts better than Ridge, and the dashboard says so next to the comparison table.
 
 ## 2.5 One Bayesian predictive calculation (actual input)
 
@@ -256,12 +256,12 @@ In all three cases no historical input was missing, so the errors do not come fr
 
 ## 4.3 Assumptions and correctness checks executed
 
-`python -m pytest checks` - 32 passed (record in `CHECKS.md`). They establish:
+`python -m pytest checks` - 35 passed (record in `CHECKS.md`). They establish:
 
 * time availability: changing the target hour's count/weather or any later hour leaves inputs unchanged; changing an eligible earlier count changes its input; a missing $t-1$ is flagged rather than shifted; recorded zero kept; 24-hour mean 12.5 for counts $1, \dots, 24$ and missing when one hour is removed; the brief's 08:00 example inputs reproduced;
 * frozen learning: random test values leave preprocessing, coefficients, validation table and default unchanged; reloaded models reproduce `predictions.csv`;
-* numerics: MAE 2 / RMSE 2.160 example; coverage 2/3 with an endpoint outcome; Poisson quantiles against the CDF; Poisson log score against the formula; Bayesian example ($m = (1.6, 1.2)$, mean 4, coefficient variance 2, total 3, interval [1.78, 6.22]) and agreement with an explicit inverse;
-* the app: all screens render; Forecast hides the outcome until Reveal; the forecast agrees with the saved prediction; switching model clears the result; baseline intervals show as unavailable.
+* numerics: MAE 2 / RMSE 2.160 example; coverage 2/3 with an endpoint outcome; Poisson quantiles against the CDF; Poisson log score against the formula; Bayesian example ($m = (1.6, 1.2)$, mean 4, coefficient variance 2, total 3, interval [1.78, 6.22]) agreement with an explicit inverse, and a symmetric posterior covariance;
+* the app: all screens render; Forecast hides the outcome until Reveal; the forecast agrees with the saved prediction; switching model clears the result; baseline intervals show as unavailable; the largest error opens with the forecast and error saved in `outputs/largest_errors.csv`; the CSV downloads contain the displayed scores and forecasts; an incomplete date range shows a message instead of results.
 
 Assumptions: completed-hour counts and weather become available immediately; observations are treated as exchangeable within the Gaussian/Poisson likelihoods, although hourly counts are autocorrelated, so interval statements are model-based; the test period is a single autumn, so its scores need not represent other seasons.
 
